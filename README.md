@@ -2,9 +2,13 @@
 
 Container allows ...
 * ... to use qualified electronic signature on nalog.ru portal
-* ... login on nalog.ru or gosuslugi.ru using EDS
+* ... login on nalog.ru or gosuslugi.ru using electronic digital sign
 
 Use case has been tested on Ubuntu 22.04.4 LTS using Rutoken EDS 3.0
+
+Pay attention that CryptoPRO CSP license ownership is your responsibility.
+
+Current container just try to decrease quick start complexity.
 
 # HOWTO Build and install
 
