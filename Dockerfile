@@ -110,21 +110,6 @@ ENV LANG=ru_RU.UTF-8
 ENV LANGUAGE=ru_RU:ru
 ENV LC_ALL=ru_RU.UTF-8
 
-#
-# Russian governmental root certificates has been revoked by international certificate centers.
-# Then has been generated as isolated certificate chain.
-# Therefore they must be added manually.
-# Following Mincifry manual:
-#   https://www.gosuslugi.ru/landing/crt_linux
-#
-RUN wget -O /usr/local/share/ca-certificates/Russian_Trusted_Root_CA.crt \
-        https://gu-st.ru/content/downloads/Russian_Trusted_Root_CA.cer && \
-    wget -O /usr/local/share/ca-certificates/Russian_Trusted_Sub_CA.crt \
-        https://gu-st.ru/content/downloads/Russian_Trusted_Sub_CA.cer && \
-    wget -O /usr/local/share/ca-certificates/Russian_Trusted_Sub_CA_2024.cer \
-        https://gu-st.ru/content/downloads/Russian_Trusted_Sub_CA_2024.cer && \
-    update-ca-certificates
-
 COPY files/entrypoint.sh /cryptopro/entrypoint.sh
 ENTRYPOINT ["/cryptopro/entrypoint.sh"]
 
